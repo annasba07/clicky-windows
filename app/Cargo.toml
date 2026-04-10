@@ -1,0 +1,98 @@
+[package]
+name = "clicky"
+version = "0.1.0"
+edition = "2021"
+description = "Clicky — Windows companion app. Push-to-talk voice assistant with screen context."
+
+[[bin]]
+name = "clicky"
+path = "src/main.rs"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "io-util"] }
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# HTTP + SSE
+reqwest = { version = "0.12", features = ["rustls-tls", "stream", "json"] }
+eventsource-stream = "0.2"
+futures-util = "0.3"
+
+# WebSocket (AssemblyAI)
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+
+# Audio
+cpal = "0.15"
+symphonia = { version = "0.5", features = ["mp3"] }
+ringbuf = "0.4"
+dasp_sample = "0.11"
+
+# Image encoding
+image = { version = "0.25", features = ["jpeg"] }
+
+# Text parsing
+regex = "1"
+base64 = "0.22"
+
+# URL handling
+url = "2"
+
+# Thread communication (lock-free main→overlay channel)
+crossbeam-channel = "0.5"
+
+# Misc
+once_cell = "1"
+rand = "0.8"
+
+# Windows-specific
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.58"
+features = [
+    # Core
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_System_Performance",
+    "Win32_System_Com",
+
+    # UI / Shell / Windows
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+
+    # Graphics (screen capture + overlay rendering)
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Imaging",
+    "Win32_Graphics_Direct2D",
+    "Win32_Graphics_Direct2D_Common",
+    "Win32_Graphics_DirectWrite",
+    "Win32_UI_HiDpi",
+
+    # WinRT screen capture
+    "Graphics_Capture",
+    "Graphics_DirectX",
+    "Graphics_DirectX_Direct3D11",
+
+    # Interop
+    "Win32_System_WinRT",
+    "Win32_System_WinRT_Direct3D11",
+    "Win32_System_WinRT_Graphics_Capture",
+]
+
+[build-dependencies]
+embed-resource = "3"

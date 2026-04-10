@@ -1,0 +1,23 @@
+# Clicky Windows — Configuration
+#
+# Copy this file to %APPDATA%\Clicky\config.toml and fill in the values.
+# The app will refuse to start until worker_base_url is set.
+
+# The URL of the Cloudflare Worker proxy (required).
+# Example: "https://clicky-proxy.your-subdomain.workers.dev"
+worker_base_url = "https://REPLACE_ME.workers.dev"
+
+# Shared secret for authenticating with the worker (required).
+# Must match the CLICKY_CLIENT_TOKEN secret on the worker.
+worker_auth_token = "REPLACE_ME"
+
+# PostHog project API key (optional — omit or leave empty to disable analytics).
+# posthog_project_key = "phc_..."
+
+[transcription]
+# Transcription provider: "assemblyai" (default)
+provider = "assemblyai"
+
+# Contextual key terms sent to AssemblyAI for better recognition accuracy.
+# Add domain-specific terms your users are likely to say.
+keyterms = ["clicky", "claude", "sonnet", "opus"]
